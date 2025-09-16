@@ -28,8 +28,7 @@ CustomerChurnProject/
 ├── requirements.txt # Required Python libraries
 └── README.md # Project documentation
 
-yaml
-Copy code
+
 
 ---
 
@@ -67,13 +66,11 @@ Copy code
    cd CustomerChurnProject
 Install dependencies:
 
-bash
-Copy code
+
 pip install -r requirements.txt
+
 Run the app:
 
-bash
-Copy code
 streamlit run app.py
 The app will open in your browser, where you can input customer data and get churn predictions.
 
@@ -88,60 +85,5 @@ Skills: SQL | Power BI | Python | Data Analysis | Machine Learning
 
 
 
-yaml
-Copy code
 
----
 
-### 📄 requirements.txt (انسخي ده في ملف جديد بنفس الاسم)
-pandas
-numpy
-scikit-learn
-streamlit
-joblib
-openpyxl
-
-pgsql
-Copy code
-
----
-
-### 📄 app.py (تأكدي إن الكود بتاعك موجود في ملف منفصل)
-```python
-import streamlit as st
-import pandas as pd
-import numpy as np
-import joblib
-
-# Title
-st.title('Customer Churn Prediction')
-st.write("This simple app uses a saved Naive Bayes model to predict Customer Churn.")
-
-# Load dataset
-df = pd.read_excel("churn_dataset.xlsx")
-st.subheader("Dataset Preview")
-st.write(df.head())
-
-# Load model
-model = joblib.load("model_naive_bayes.pkl")
-
-# User input form
-st.title('User Information Form')
-Age = st.number_input("Enter your Age:", min_value=0, max_value=100, value=30)
-Tenure = st.number_input("Enter your Tenure:", min_value=0, max_value=100, value=5)
-Sex = st.selectbox("Select your Gender:", ['Male', 'Female'])
-MonthlyCharges = st.number_input("Enter your Monthly Charges:", min_value=0, max_value=10000, value=70)
-
-if st.button('Predict'):
-    gender_numeric = 1 if Sex == 'Male' else 0
-    input_data = np.array([[Age, Tenure, gender_numeric, MonthlyCharges]])
-    
-    # Make prediction
-    prediction = model.predict(input_data)
-    probability = model.predict_proba(input_data)
-    churn_label = 'Yes' if prediction[0] == 1 else 'No'
-    
-    # Show results
-    st.subheader('Prediction Result')
-    st.write(f'Prediction: **{churn_label}**')
-    st.write(f'Probability: **{probability[0][prediction[0]]:.2f}**')
